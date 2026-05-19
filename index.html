@@ -1,579 +1,580 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Mentaduría Inchauste — Plataforma de Mentorías</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-  <style>
-    :root {
-      --ink: #0d0d0d;
-      --cream: #f5f0e8;
-      --gold: #c9973a;
-      --gold-light: #f0c97a;
-      --teal: #1a6b6b;
-      --teal-dark: #0f4444;
-      --warm-white: #faf8f4;
-      --mid: #6b6560;
-      --card-bg: #ffffff;
-      --shadow: 0 8px 40px rgba(13,13,13,0.10);
-    }
- 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
- 
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--warm-white);
-      color: var(--ink);
-      overflow-x: hidden;
-    }
- 
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1.1rem 4rem;
-      background: rgba(245,240,232,0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(201,151,58,0.18);
-    }
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.45rem; font-weight: 900;
-      letter-spacing: -0.5px;
-      color: var(--teal-dark);
-    }
-    .nav-logo span { color: var(--gold); }
-    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
-    .nav-links a {
-      font-size: 0.88rem; font-weight: 500;
-      color: var(--mid); text-decoration: none;
-      letter-spacing: 0.03em;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--teal); }
-    .nav-cta {
-      background: var(--teal); color: #fff;
-      border: none; border-radius: 40px;
-      padding: 0.6rem 1.6rem;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.88rem; font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .nav-cta:hover { background: var(--teal-dark); transform: translateY(-1px); }
- 
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      display: grid; grid-template-columns: 1fr 1fr;
-      align-items: center;
-      padding: 6rem 4rem 4rem;
-      gap: 3rem;
-      background: linear-gradient(135deg, var(--cream) 55%, #e6f0ef 100%);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute; top: -120px; right: -120px;
-      width: 480px; height: 480px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(201,151,58,0.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(26,107,107,0.10);
-      color: var(--teal);
-      font-size: 0.78rem; font-weight: 600;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 0.38rem 1rem; border-radius: 40px;
-      margin-bottom: 1.4rem;
-    }
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.5rem, 4.5vw, 4rem);
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -1.5px;
-      color: var(--ink);
-      margin-bottom: 1.5rem;
-    }
-    .hero h1 em { color: var(--gold); font-style: normal; }
-    .hero p {
-      font-size: 1.05rem; line-height: 1.75;
-      color: var(--mid); max-width: 460px;
-      margin-bottom: 2.4rem;
-    }
-    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .btn-primary {
-      background: var(--teal); color: #fff;
-      border: none; border-radius: 40px;
-      padding: 0.9rem 2.2rem; font-size: 0.97rem; font-weight: 600;
-      cursor: pointer; transition: all 0.2s;
-      font-family: 'DM Sans', sans-serif;
-    }
-    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,107,107,0.25); }
-    .btn-outline {
-      background: transparent; color: var(--teal);
-      border: 2px solid var(--teal);
-      border-radius: 40px;
-      padding: 0.88rem 2.2rem; font-size: 0.97rem; font-weight: 600;
-      cursor: pointer; transition: all 0.2s;
-      font-family: 'DM Sans', sans-serif;
-    }
-    .btn-outline:hover { background: var(--teal); color: #fff; transform: translateY(-2px); }
- 
-    /* Hero image mosaic */
-    .hero-visual {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 220px 180px;
-      gap: 14px;
-      animation: fadeUp 0.9s ease both 0.2s;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .hero-img-main {
-      grid-column: 1 / 3;
-      border-radius: 20px; overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .hero-img-sm {
-      border-radius: 16px; overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .hero-img-main img, .hero-img-sm img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform 0.5s;
-    }
-    .hero-img-main:hover img, .hero-img-sm:hover img { transform: scale(1.04); }
- 
-    /* ── STATS ── */
-    .stats {
-      background: var(--teal-dark);
-      padding: 3rem 4rem;
-      display: flex; justify-content: center; gap: 5rem;
-      flex-wrap: wrap;
-    }
-    .stat { text-align: center; }
-    .stat-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.6rem; font-weight: 900;
-      color: var(--gold-light);
-      display: block;
-    }
-    .stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.65); letter-spacing: 0.05em; }
- 
-    /* ── CÓMO FUNCIONA ── */
-    .how {
-      padding: 6rem 4rem;
-      background: var(--warm-white);
-    }
-    .section-label {
-      text-align: center;
-      font-size: 0.78rem; font-weight: 600;
-      letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 0.7rem;
-    }
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.9rem, 3vw, 2.7rem);
-      font-weight: 700; text-align: center;
-      letter-spacing: -0.8px;
-      margin-bottom: 3.5rem;
-    }
-    .steps {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      gap: 2rem; max-width: 1100px; margin: 0 auto;
-    }
-    .step {
-      background: var(--card-bg);
-      border-radius: 20px; padding: 2rem 1.5rem;
-      box-shadow: 0 4px 20px rgba(13,13,13,0.07);
-      position: relative;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .step:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(13,13,13,0.12); }
-    .step-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 3.5rem; font-weight: 900;
-      color: rgba(201,151,58,0.15);
-      position: absolute; top: 0.8rem; right: 1.2rem;
-      line-height: 1;
-    }
-    .step-icon {
-      font-size: 2rem; margin-bottom: 1rem;
-      display: block;
-    }
-    .step h3 {
-      font-size: 1rem; font-weight: 700;
-      margin-bottom: 0.6rem;
-    }
-    .step p { font-size: 0.87rem; color: var(--mid); line-height: 1.65; }
- 
-    /* ── MENTORES ── */
-    .mentors {
-      padding: 6rem 4rem;
-      background: var(--cream);
-    }
-    .mentors-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 2rem; max-width: 1100px; margin: 0 auto;
-    }
-    .mentor-card {
-      background: var(--card-bg);
-      border-radius: 24px; overflow: hidden;
-      box-shadow: var(--shadow);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .mentor-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(13,13,13,0.13); }
-    .mentor-img {
-      width: 100%; height: 220px; object-fit: cover;
-    }
-    .mentor-body { padding: 1.5rem; }
-    .mentor-tag {
-      font-size: 0.72rem; font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--teal);
-      background: rgba(26,107,107,0.09);
-      padding: 0.25rem 0.75rem; border-radius: 20px;
-      display: inline-block; margin-bottom: 0.75rem;
-    }
-    .mentor-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem; font-weight: 700;
-      margin-bottom: 0.3rem;
-    }
-    .mentor-bio { font-size: 0.85rem; color: var(--mid); line-height: 1.6; margin-bottom: 1rem; }
-    .mentor-meta { display: flex; align-items: center; justify-content: space-between; }
-    .stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 1px; }
-    .mentor-price {
-      font-weight: 700; font-size: 0.95rem;
-      color: var(--teal-dark);
-    }
-    .btn-book {
-      display: block; width: 100%;
-      background: var(--teal); color: #fff;
-      border: none; border-radius: 12px;
-      padding: 0.75rem; font-size: 0.9rem; font-weight: 600;
-      cursor: pointer; margin-top: 1rem;
-      font-family: 'DM Sans', sans-serif;
-      transition: background 0.2s;
-    }
-    .btn-book:hover { background: var(--teal-dark); }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Mentoria Inchauste</title>
 
-    /* ── RESEÑAS ── */
-    .reviews {
-      padding: 6rem 4rem;
-      background: var(--warm-white);
-    }
-    .reviews-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 1.8rem; max-width: 1100px; margin: 0 auto;
-    }
-    .review-card {
-      background: var(--card-bg);
-      border-radius: 20px; padding: 1.8rem;
-      box-shadow: 0 4px 20px rgba(13,13,13,0.07);
-      position: relative;
-    }
-    .review-card::before {
-      content: '"';
-      font-family: 'Playfair Display', serif;
-      font-size: 5rem; line-height: 1;
-      color: var(--gold-light);
-      position: absolute; top: 0.5rem; left: 1.2rem;
-      opacity: 0.5;
-    }
-    .review-text { font-size: 0.92rem; line-height: 1.7; color: #333; margin-bottom: 1.2rem; padding-top: 1.5rem; }
-    .review-author { display: flex; align-items: center; gap: 0.9rem; }
-    .review-avatar {
-      width: 42px; height: 42px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--teal), var(--gold));
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem; font-weight: 700; color: #fff;
-    }
-    .review-info small { display: block; font-size: 0.78rem; color: var(--mid); }
-    .review-info strong { font-size: 0.92rem; }
- 
-    /* ── CTA FINAL ── */
-    .cta-section {
-      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
-      padding: 6rem 4rem;
-      text-align: center;
-      position: relative; overflow: hidden;
-    }
-    .cta-section::before {
-      content: '';
-      position: absolute; top: -100px; left: 50%;
-      transform: translateX(-50%);
-      width: 600px; height: 400px;
-      background: radial-gradient(ellipse, rgba(201,151,58,0.18) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .cta-section h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 3.5vw, 3rem);
-      font-weight: 900; color: #fff;
-      margin-bottom: 1rem; letter-spacing: -1px;
-    }
-    .cta-section p { color: rgba(255,255,255,0.72); font-size: 1.05rem; margin-bottom: 2.5rem; }
-    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .btn-gold {
-      background: var(--gold); color: var(--ink);
-      border: none; border-radius: 40px;
-      padding: 0.95rem 2.4rem; font-size: 1rem; font-weight: 700;
-      cursor: pointer; transition: all 0.2s;
-      font-family: 'DM Sans', sans-serif;
-    }
-    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
-    .btn-white-outline {
-      background: transparent; color: #fff;
-      border: 2px solid rgba(255,255,255,0.5);
-      border-radius: 40px;
-      padding: 0.93rem 2.4rem; font-size: 1rem; font-weight: 600;
-      cursor: pointer; transition: all 0.2s;
-      font-family: 'DM Sans', sans-serif;
-    }
-    .btn-white-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
- 
-    /* ── FOOTER ── */
-    footer {
-      background: var(--ink);
-      padding: 2.5rem 4rem;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 1rem;
-    }
-    .footer-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem; font-weight: 900; color: #fff;
-    }
-    .footer-logo span { color: var(--gold); }
-    footer p { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
- 
-    /* ── ANIMATIONS ── */
-    .fade-in {
-      opacity: 0; transform: translateY(24px);
-      animation: fadeUp 0.7s ease forwards;
-    }
-    .delay-1 { animation-delay: 0.1s; }
-    .delay-2 { animation-delay: 0.2s; }
-    .delay-3 { animation-delay: 0.3s; }
-    .delay-4 { animation-delay: 0.4s; }
- 
-    @media (max-width: 900px) {
-      nav { padding: 1rem 1.5rem; }
-      .nav-links { display: none; }
-      .hero { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; }
-      .hero-visual { grid-template-columns: 1fr 1fr; }
-      .steps { grid-template-columns: 1fr 1fr; }
-      .mentors-grid, .reviews-grid { grid-template-columns: 1fr; }
-      .stats { gap: 2.5rem; padding: 2.5rem 1.5rem; }
-      .how, .mentors, .reviews, .cta-section { padding: 4rem 1.5rem; }
-      footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
-    }
-  </style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+<style>
+
+:root{
+--ink:#0d0d0d;
+--cream:#f5f0e8;
+--gold:#c9973a;
+--gold-light:#f0c97a;
+--teal:#1a6b6b;
+--teal-dark:#0f4444;
+--warm-white:#faf8f4;
+--mid:#6b6560;
+--card-bg:#ffffff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'DM Sans',sans-serif;
+background:var(--warm-white);
+color:var(--ink);
+}
+
+/* NAV */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+right:0;
+z-index:100;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:1rem 4rem;
+background:rgba(255,255,255,0.9);
+backdrop-filter:blur(10px);
+border-bottom:1px solid rgba(0,0,0,0.05);
+}
+
+.nav-logo{
+font-family:'Playfair Display',serif;
+font-size:1.5rem;
+font-weight:900;
+}
+
+.nav-logo span{
+color:var(--gold);
+}
+
+.nav-links{
+display:flex;
+gap:2rem;
+list-style:none;
+}
+
+.nav-links a{
+text-decoration:none;
+color:var(--mid);
+font-weight:500;
+}
+
+.nav-links a:hover{
+color:var(--teal);
+}
+
+.nav-cta{
+background:var(--teal);
+color:white;
+padding:0.7rem 1.5rem;
+border-radius:40px;
+text-decoration:none;
+font-weight:600;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+padding:7rem 4rem 4rem;
+gap:3rem;
+background:linear-gradient(135deg,var(--cream),#e6f0ef);
+}
+
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:4rem;
+line-height:1.1;
+margin-bottom:1rem;
+}
+
+.hero h1 span{
+color:var(--gold);
+}
+
+.hero p{
+color:var(--mid);
+line-height:1.8;
+margin-bottom:2rem;
+max-width:500px;
+}
+
+.hero-buttons{
+display:flex;
+gap:1rem;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:1rem 2rem;
+border-radius:40px;
+text-decoration:none;
+font-weight:600;
+display:inline-block;
+transition:0.3s;
+}
+
+.btn-primary{
+background:var(--teal);
+color:white;
+}
+
+.btn-primary:hover{
+background:var(--teal-dark);
+transform:translateY(-2px);
+}
+
+.btn-outline{
+border:2px solid var(--teal);
+color:var(--teal);
+}
+
+.btn-outline:hover{
+background:var(--teal);
+color:white;
+}
+
+.hero img{
+width:100%;
+border-radius:25px;
+}
+
+/* SECTION */
+
+section{
+padding:5rem 4rem;
+}
+
+.section-title{
+font-family:'Playfair Display',serif;
+font-size:2.5rem;
+text-align:center;
+margin-bottom:3rem;
+}
+
+/* HOW */
+
+.steps{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:2rem;
+}
+
+.step{
+background:white;
+padding:2rem;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.step h3{
+margin:1rem 0;
+}
+
+/* MENTORS */
+
+.mentors-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:2rem;
+}
+
+.mentor-card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.mentor-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.mentor-body{
+padding:1.5rem;
+}
+
+.mentor-name{
+font-size:1.3rem;
+font-weight:700;
+margin-bottom:0.5rem;
+}
+
+.btn-book{
+display:block;
+margin-top:1rem;
+text-align:center;
+background:var(--teal);
+color:white;
+padding:0.8rem;
+border-radius:10px;
+text-decoration:none;
+font-weight:600;
+}
+
+/* REVIEWS */
+
+.reviews-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:2rem;
+}
+
+.review-card{
+background:white;
+padding:2rem;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+/* CONTACT */
+
+.contact{
+background:var(--teal-dark);
+color:white;
+text-align:center;
+}
+
+.contact p{
+margin:1rem 0;
+font-size:1.1rem;
+}
+
+.contact-btn{
+display:inline-block;
+margin-top:1rem;
+background:var(--gold);
+color:black;
+padding:1rem 2rem;
+border-radius:40px;
+text-decoration:none;
+font-weight:700;
+}
+
+/* FOOTER */
+
+footer{
+background:black;
+color:white;
+text-align:center;
+padding:2rem;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.hero{
+grid-template-columns:1fr;
+}
+
+.steps{
+grid-template-columns:1fr;
+}
+
+.mentors-grid{
+grid-template-columns:1fr;
+}
+
+.reviews-grid{
+grid-template-columns:1fr;
+}
+
+nav{
+padding:1rem;
+}
+
+.nav-links{
+display:none;
+}
+
+section{
+padding:4rem 1.5rem;
+}
+
+.hero{
+padding:7rem 1.5rem 3rem;
+}
+
+.hero h1{
+font-size:2.8rem;
+}
+
+}
+
+</style>
 </head>
 <body>
 
- <!-- NAV -->
-  <nav>
-    <div class="nav-logo">Mentaduría <span>Inchauste</span></div>
-    <ul class="nav-links">
-      <li><a href="#">Mentores</a></li>
-      <li><a href="#">Cómo funciona</a></li>
-      <li><a href="#">Precios</a></li>
-      <li><a href="#">Reseñas</a></li>
-    </ul>
-    <button class="nav-cta">Comenzar gratis</button>
-  </nav>
+<!-- NAV -->
 
- <!-- HERO -->
-  <section class="hero">
-    <div class="hero-content fade-in">
-      <span class="hero-badge">✦ Plataforma de Mentorías #1 en Bolivia</span>
-      <h1>Aprende de los <em>mejores</em> expertos de tu industria</h1>
-      <p>Conectamos alumnos con mentores expertos. Reserva sesiones, aprende a tu ritmo, paga seguro y califica tu experiencia. Tu próximo gran salto profesional empieza aquí.</p>
-      <div class="hero-btns">
-        <button class="btn-primary">Buscar un mentor →</button>
-        <button class="btn-outline">Ser mentor</button>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="hero-img-main">
-        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80" alt="Sesión de mentoría grupal"/>
-      </div>
-      <div class="hero-img-sm">
-        <img src="https://images.unsplash.com/photo-1573497019236-17f8177b81e8?w=400&q=80" alt="Mentor y alumno"/>
-      </div>
-      <div class="hero-img-sm">
-        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=400&q=80" alt="Aprendizaje online"/>
-      </div>
-    </div>
-  </section>
-<!-- STATS -->
-  <div class="stats">
-    <div class="stat">
-      <span class="stat-num">1,200+</span>
-      <span class="stat-label">Mentores activos</span>
-    </div>
-    <div class="stat">
-      <span class="stat-num">8,500+</span>
-      <span class="stat-label">Sesiones realizadas</span>
-    </div>
-    <div class="stat">
-      <span class="stat-num">4.9 ★</span>
-      <span class="stat-label">Calificación promedio</span>
-    </div>
-    <div class="stat">
-      <span class="stat-num">95%</span>
-      <span class="stat-label">Alumnos satisfechos</span>
-    </div>
-  </div>
- 
-  <!-- CÓMO FUNCIONA -->
-  <section class="how">
-    <p class="section-label">El proceso</p>
-    <h2 class="section-title">Así de simple funciona</h2>
-    <div class="steps">
-      <div class="step fade-in delay-1">
-        <span class="step-num">01</span>
-        <span class="step-icon">🔍</span>
-        <h3>Explora mentores</h3>
-        <p>Navega perfiles, especialidades, precios y disponibilidad. Filtra por industria o habilidad.</p>
-      </div>
-      <div class="step fade-in delay-2">
-        <span class="step-num">02</span>
-        <span class="step-icon">📅</span>
-        <h3>Reserva tu sesión</h3>
-        <p>Elige fecha y hora que se adapte a tu agenda. Confirma al instante.</p>
-      </div>
-      <div class="step fade-in delay-3">
-        <span class="step-num">03</span>
-        <span class="step-icon">💳</span>
-        <h3>Paga seguro</h3>
-        <p>Pago protegido. El dinero se libera al mentor solo cuando completes la sesión.</p>
-      </div>
-      <div class="step fade-in delay-4">
-        <span class="step-num">04</span>
-        <span class="step-icon">⭐</span>
-        <h3>Califica y reseña</h3>
-        <p>Comparte tu experiencia para ayudar a la comunidad y dar visibilidad a los mejores mentores.</p>
-      </div>
-    </div>
-  </section>
- 
-  <!-- MENTORES DESTACADOS -->
-  <section class="mentors">
-    <p class="section-label">Talento disponible</p>
-    <h2 class="section-title">Mentores destacados</h2>
-    <div class="mentors-grid">
- 
-      <div class="mentor-card">
-        <img class="mentor-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80" alt="Carlos Méndes"/>
-        <div class="mentor-body">
-          <span class="mentor-tag">Tecnología & Startups</span>
-          <div class="mentor-name">Carlos Méndez</div>
-          <p class="mentor-bio">10 años lanzando productos digitales en LATAM. CTO en 3 startups exitosas. Experto en metodologías ágiles.</p>
-          <div class="mentor-meta">
-            <span class="stars">★★★★★</span>
-            <span class="mentor-price">Bs. 180 / sesión</span>
-          </div>
-          <button class="btn-book">Reservar sesión</button>
-        </div>
-      </div>
- 
-      <div class="mentor-card">
-        <img class="mentor-img" src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=600&q=80" alt="Valeria Torres"/>
-        <div class="mentor-body">
-          <span class="mentor-tag">Marketing Digital</span>
-          <div class="mentor-name">Valeria Torres</div>
-          <p class="mentor-bio">Consultora de Growth & Brand Strategy. Trabajó con más de 60 marcas regionales. Especialista en redes sociales.</p>
-          <div class="mentor-meta">
-            <span class="stars">★★★★★</span>
-            <span class="mentor-price">Bs. 150 / sesión</span>
-          </div>
-          <button class="btn-book">Reservar sesión</button>
-        </div>
-      </div>
- 
-      <div class="mentor-card">
-        <img class="mentor-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Rodrigo Inchauste"/>
-        <div class="mentor-body">
-          <span class="mentor-tag">Finanzas & Negocios</span>
-          <div class="mentor-name">Rodrigo Inchauste</div>
-          <p class="mentor-bio">MBA, consultor financiero con foco en PYMES bolivianas. Acompaña a emprendedores desde la idea hasta la inversión.</p>
-          <div class="mentor-meta">
-            <span class="stars">★★★★☆</span>
-            <span class="mentor-price">Bs. 200 / sesión</span>
-          </div>
-          <button class="btn-book">Reservar sesión</button>
-        </div>
-      </div>
- 
-    </div>
-  </section>
- 
-  <!-- RESEÑAS -->
-  <section class="reviews">
-    <p class="section-label">Testimonios</p>
-    <h2 class="section-title">Lo que dicen nuestros alumnos</h2>
-    <div class="reviews-grid">
-      <div class="review-card">
-        <p class="review-text">La sesión con Carlos cambió mi perspectiva por completo. En 60 minutos tuve más claridad que en meses de investigación propia. ¡Totalmente recomendado!</p>
-        <div class="review-author">
-          <div class="review-avatar">A</div>
-          <div class="review-info">
-            <strong>Alejandra Quispe</strong>
-            <small>Emprendedora · La Paz</small>
-          </div>
-        </div>
-      </div>
-      <div class="review-card">
-        <p class="review-text">Reservar fue super sencillo y el pago protegido me dio confianza. Valeria es una crack del marketing, muy práctica y directa. Volveré a reservar sin duda.</p>
-        <div class="review-author">
-          <div class="review-avatar">M</div>
-          <div class="review-info">
-            <strong>Marco Ferrufino</strong>
-            <small>Diseñador freelance · Cochabamba</small>
-          </div>
-        </div>
-      </div>
-      <div class="review-card">
-        <p class="review-text">Finalmente una plataforma boliviana seria. Los mentores son reales, los precios son accesibles y la experiencia es profesional de principio a fin.</p>
-        <div class="review-author">
-          <div class="review-avatar">L</div>
-          <div class="review-info">
-            <strong>Luciana Mamani</strong>
-            <small>Estudiante de MBA · Santa Cruz</small>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
- 
-  <!-- CTA FINAL -->
-  <section class="cta-section">
-    <h2>¿Listo para crecer con el mentor correcto?</h2>
-    <p>Únete a miles de profesionales bolivianos que ya están avanzando más rápido.</p>
-    <div class="cta-btns">
-      <button class="btn-gold">Encontrar mi mentor →</button>
-      <button class="btn-white-outline">Publicar mis servicios</button>
-    </div>
-  </section>
- 
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-logo">Mentaduría <span>Inchauste</span></div>
-    <p>© 2025 Mentaduría Inchauste. Todos los derechos reservados.</p>
-    <p style="color:rgba(255,255,255,0.35); font-size:0.78rem;">La Paz, Bolivia 🇧🇴</p>
-  </footer>
- 
+<nav>
+
+<div class="nav-logo">
+Mentoria <span>Inchauste</span>
+</div>
+
+<ul class="nav-links">
+<li><a href="#mentores">Mentores</a></li>
+<li><a href="#como">Cómo funciona</a></li>
+<li><a href="#reviews">Reseñas</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+
+<a href="#mentores" class="nav-cta">
+Comenzar
+</a>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<h1>
+Aprende de los <span>mejores</span> expertos
+</h1>
+
+<p>
+Conectamos alumnos con mentores profesionales en tecnología, negocios, marketing y más.
+Reserva sesiones fácilmente y crece profesionalmente.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#mentores" class="btn btn-primary">
+Buscar mentor
+</a>
+
+<a 
+href="https://wa.me/59174609095"
+target="_blank"
+class="btn btn-outline">
+Ser mentor
+</a>
+
+</div>
+
+</div>
+
+<div>
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000" alt="">
+</div>
+
+</section>
+
+<!-- COMO FUNCIONA -->
+
+<section id="como">
+
+<h2 class="section-title">
+Cómo funciona
+</h2>
+
+<div class="steps">
+
+<div class="step">
+<h3>🔍 Explora</h3>
+<p>Encuentra mentores según tu industria.</p>
+</div>
+
+<div class="step">
+<h3>📅 Reserva</h3>
+<p>Agenda sesiones fácilmente.</p>
+</div>
+
+<div class="step">
+<h3>💳 Paga seguro</h3>
+<p>Pagos protegidos y rápidos.</p>
+</div>
+
+<div class="step">
+<h3>⭐ Aprende</h3>
+<p>Mejora tus habilidades con expertos.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- MENTORES -->
+
+<section id="mentores">
+
+<h2 class="section-title">
+Mentores destacados
+</h2>
+
+<div class="mentors-grid">
+
+<div class="mentor-card">
+
+<img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600" alt="">
+
+<div class="mentor-body">
+
+<div class="mentor-name">
+Carlos Méndez
+</div>
+
+<p>
+Experto en startups y tecnología.
+</p>
+
+<a 
+href="https://wa.me/59174609095?text=Hola,%20quiero%20reservar%20una%20sesión%20con%20Carlos"
+target="_blank"
+class="btn-book">
+Reservar sesión
+</a>
+
+</div>
+
+</div>
+
+<div class="mentor-card">
+
+<img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=600" alt="">
+
+<div class="mentor-body">
+
+<div class="mentor-name">
+Valeria Torres
+</div>
+
+<p>
+Especialista en marketing digital.
+</p>
+
+<a 
+href="https://wa.me/59174609095?text=Hola,%20quiero%20reservar%20una%20sesión%20con%20Valeria"
+target="_blank"
+class="btn-book">
+Reservar sesión
+</a>
+
+</div>
+
+</div>
+
+<div class="mentor-card">
+
+<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600" alt="">
+
+<div class="mentor-body">
+
+<div class="mentor-name">
+Rodrigo Inchauste
+</div>
+
+<p>
+Consultor financiero y negocios.
+</p>
+
+<a 
+href="https://wa.me/59174609095?text=Hola,%20quiero%20reservar%20una%20sesión%20con%20Rodrigo"
+target="_blank"
+class="btn-book">
+Reservar sesión
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- RESEÑAS -->
+
+<section id="reviews">
+
+<h2 class="section-title">
+Reseñas
+</h2>
+
+<div class="reviews-grid">
+
+<div class="review-card">
+“Excelente plataforma y mentores muy profesionales.”
+</div>
+
+<div class="review-card">
+“Reservar fue rápido y sencillo.”
+</div>
+
+<div class="review-card">
+“Me ayudó muchísimo a crecer profesionalmente.”
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section id="contacto" class="contact">
+
+<h2 class="section-title">
+Contacto
+</h2>
+
+<p>
+📞 WhatsApp: 74609095
+</p>
+
+<p>
+📍 La Paz, Bolivia
+</p>
+
+<p>
+✉️ contacto@mentoria.com
+</p>
+
+<a 
+href="https://wa.me/59174609095"
+target="_blank"
+class="contact-btn">
+Hablar por WhatsApp
+</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 Mentoria Inchauste — Todos los derechos reservados
+</p>
+
+</footer>
+
 </body>
 </html>
